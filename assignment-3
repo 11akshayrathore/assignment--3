@@ -1,0 +1,303 @@
+using System;
+
+//////////////////////////////////////////////////////
+// Q1 – Employee
+//////////////////////////////////////////////////////
+class Q1
+{
+    class Employee
+    {
+        public string Name { get; set; }
+        public int Age { get; set; }
+        public double Salary { get; set; }
+
+        public Employee(string name, int age, double salary)
+        { Name = name; Age = age; Salary = salary; }
+
+        public void DisplayDetails()
+        {
+            Console.WriteLine("Employee Details");
+            Console.WriteLine($"Name   : {Name}");
+            Console.WriteLine($"Age    : {Age}");
+            Console.WriteLine($"Salary : ₹{Salary}");
+        }
+    }
+
+    public static void Run()
+    {
+        Employee emp1 = new Employee("Ayush Ranjan", 30, 50000);
+        emp1.DisplayDetails();
+    }
+}
+
+//////////////////////////////////////////////////////
+// Q2 – BankAccount
+//////////////////////////////////////////////////////
+class Q2
+{
+    class BankAccount
+    {
+        public string AccountNumber { get; set; }
+        public string HolderName { get; set; }
+        public double Balance { get; private set; }
+
+        public BankAccount(string accNo, string holder, double initial = 0)
+        { AccountNumber = accNo; HolderName = holder; Balance = initial; }
+
+        public void Deposit(double amt)
+        {
+            if (amt > 0)
+            {
+                Balance += amt;
+                Console.WriteLine($"₹{amt} deposited successfully.");
+            }
+            else Console.WriteLine("Deposit amount must be greater than zero.");
+        }
+
+        public void Withdraw(double amt)
+        {
+            if (amt > 0 && amt <= Balance)
+            {
+                Balance -= amt;
+                Console.WriteLine($"₹{amt} withdrawn successfully.");
+            }
+            else Console.WriteLine("Insufficient balance or invalid amount.");
+        }
+
+        public void Display()
+        {
+            Console.WriteLine("Bank Account Details:");
+            Console.WriteLine($"Account Number : {AccountNumber}");
+            Console.WriteLine($"Holder Name    : {HolderName}");
+            Console.WriteLine($"Balance        : ₹{Balance}");
+        }
+    }
+
+    public static void Run()
+    {
+        BankAccount acc = new BankAccount("1234567890", "Ayush Ranjan", 1000);
+        acc.Display();
+        acc.Deposit(500);
+        acc.Withdraw(300);
+        acc.Display();
+    }
+}
+
+//////////////////////////////////////////////////////
+// Q3 – MathHelper
+//////////////////////////////////////////////////////
+class Q3
+{
+    static class MathHelper
+    {
+        public static double CalculateAverage(int[] numbers)
+        {
+            if (numbers == null || numbers.Length == 0)
+                return 0;
+            double sum = 0;
+            foreach (int num in numbers) sum += num;
+            return sum / numbers.Length;
+        }
+    }
+
+    public static void Run()
+    {
+        int[] data = { 10, 20, 30, 40, 50 };
+        Console.WriteLine($"Average: {MathHelper.CalculateAverage(data)}");
+    }
+}
+
+//////////////////////////////////////////////////////
+// Q4 – Logger
+//////////////////////////////////////////////////////
+class Q4
+{
+    static class Logger
+    {
+        public static void LogMessage(string message)
+        {
+            Console.WriteLine($"[LOG - {DateTime.Now}] {message}");
+        }
+    }
+
+    public static void Run()
+    {
+        Logger.LogMessage("Application started.");
+        Logger.LogMessage("Performing some operations...");
+        Logger.LogMessage("Application ended.");
+    }
+}
+
+//////////////////////////////////////////////////////
+// Q7 – Shape (Abstract)
+//////////////////////////////////////////////////////
+class Q7
+{
+    abstract class Shape
+    {
+        public abstract double CalculateArea();
+    }
+
+    class Circle : Shape
+    {
+        public double Radius { get; set; }
+        public Circle(double r) { Radius = r; }
+        public override double CalculateArea() => Math.PI * Radius * Radius;
+    }
+
+    class Rectangle : Shape
+    {
+        public double Length { get; set; }
+        public double Width { get; set; }
+        public Rectangle(double l, double w) { Length = l; Width = w; }
+        public override double CalculateArea() => Length * Width;
+    }
+
+    public static void Run()
+    {
+        Shape c = new Circle(5);
+        Shape r = new Rectangle(4, 6);
+        Console.WriteLine($"Circle Area: {c.CalculateArea()}");
+        Console.WriteLine($"Rectangle Area: {r.CalculateArea()}");
+    }
+}
+
+//////////////////////////////////////////////////////
+// Q8 – Animal (Abstract)
+//////////////////////////////////////////////////////
+class Q8
+{
+    abstract class Animal
+    {
+        public string Name { get; set; }
+        public int Age { get; set; }
+        public Animal(string name, int age) { Name = name; Age = age; }
+        public abstract void MakeSound();
+    }
+
+    class Dog : Animal
+    {
+        public Dog(string n, int a) : base(n, a) { }
+        public override void MakeSound() => Console.WriteLine($"{Name} says: Woof Woof!");
+        public void Fetch() => Console.WriteLine($"{Name} is fetching the ball.");
+    }
+
+    class Cat : Animal
+    {
+        public Cat(string n, int a) : base(n, a) { }
+        public override void MakeSound() => Console.WriteLine($"{Name} says: Meow Meow!");
+        public void Scratch() => Console.WriteLine($"{Name} is scratching the sofa.");
+    }
+
+    public static void Run()
+    {
+        Dog dog = new Dog("Buddy", 3);
+        dog.MakeSound(); dog.Fetch();
+        Cat cat = new Cat("Whiskers", 2);
+        cat.MakeSound(); cat.Scratch();
+    }
+}
+
+//////////////////////////////////////////////////////
+// Q9 – Sealed Class Car
+//////////////////////////////////////////////////////
+class Q9
+{
+    class Vehicle
+    {
+        public void StartEngine() => Console.WriteLine("Engine started.");
+        public void StopEngine() => Console.WriteLine("Engine stopped.");
+    }
+
+    sealed class Car : Vehicle
+    {
+        public void Drive() => Console.WriteLine("Car is driving...");
+    }
+
+    public static void Run()
+    {
+        Car myCar = new Car();
+        myCar.StartEngine();
+        myCar.Drive();
+        myCar.StopEngine();
+    }
+}
+
+//////////////////////////////////////////////////////
+// Q10 – Sealed SavingsAccount
+//////////////////////////////////////////////////////
+class Q10
+{
+    class BankAccount2
+    {
+        public string AccountNumber { get; set; }
+        public double Balance { get; protected set; }
+
+        public BankAccount2(string accNo, double bal)
+        { AccountNumber = accNo; Balance = bal; }
+
+        public void Deposit(double amt) => Balance += amt;
+        public void Withdraw(double amt)
+        {
+            if (amt <= Balance) Balance -= amt;
+            else Console.WriteLine("Insufficient balance.");
+        }
+    }
+
+    sealed class SavingsAccount : BankAccount2
+    {
+        public double InterestRate { get; set; }
+        public SavingsAccount(string accNo, double bal, double rate)
+            : base(accNo, bal) => InterestRate = rate;
+        public void CalculateInterest() =>
+            Console.WriteLine($"Interest: ₹{Balance * InterestRate / 100}");
+    }
+
+    public static void Run()
+    {
+        var sa = new SavingsAccount("9876543210", 5000, 5);
+        sa.Deposit(2000);
+        sa.CalculateInterest();
+        sa.Withdraw(1000);
+        Console.WriteLine($"Final Balance: ₹{sa.Balance}");
+    }
+}
+
+//////////////////////////////////////////////////////
+// MAIN MENU
+//////////////////////////////////////////////////////
+class Program
+{
+    static void Main()
+    {
+        Console.WriteLine("===== C# Questions (Q1–Q10) =====");
+        Console.WriteLine("1. Employee");
+        Console.WriteLine("2. Bank Account");
+        Console.WriteLine("3. Math Helper");
+        Console.WriteLine("4. Logger");
+        Console.WriteLine("7. Shape (Abstract)");
+        Console.WriteLine("8. Animal (Abstract)");
+        Console.WriteLine("9. Vehicle & Car (Sealed)");
+        Console.WriteLine("10. Savings Account (Sealed)");
+        Console.Write("\nEnter question number to run: ");
+
+        string ch = Console.ReadLine();
+        Console.WriteLine();
+
+        switch (ch)
+        {
+            case "1": Q1.Run(); break;
+            case "2": Q2.Run(); break;
+            case "3": Q3.Run(); break;
+            case "4": Q4.Run(); break;
+            case "7": Q7.Run(); break;
+            case "8": Q8.Run(); break;
+            case "9": Q9.Run(); break;
+            case "10": Q10.Run(); break;
+            default: Console.WriteLine("Invalid choice."); break;
+        }
+
+        Console.WriteLine("\nPress any key to exit...");
+        Console.ReadKey();
+    }
+}
